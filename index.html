@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>🎉 MARTIN SKALLERUP FYLDER 39 🎉</title>
+<style>
+  :root{
+    --bg:#fff6e9;
+    --ink:#1c1410;
+    --red:#e2231a;      /* Vejle Boldklub-rød */
+    --yellow:#ffd23f;
+    --pink:#ff5da2;
+    --blue:#2d7dd2;
+    --green:#2bb673;
+    --card:#ffffff;
+    --shadow: 6px 6px 0 var(--ink);
+  }
+  html[data-vampyr="on"]{
+    --bg:#0d0b1a;
+    --ink:#f3e9ff;
+    --card:#1c1733;
+    --shadow: 6px 6px 0 #000;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"Comic Sans MS","Trebuchet MS",system-ui,-apple-system,sans-serif;
+    overflow-x:hidden;
+    transition:background .4s ease,color .4s ease;
+    min-height:100vh;
+  }
+  .wrap{max-width:920px;margin:0 auto;padding:24px 18px 120px;position:relative;}
+
+  /* ---------- Top bar ---------- */
+  .topbar{
+    display:flex;justify-content:space-between;align-items:center;
+    gap:12px;flex-wrap:wrap;margin-bottom:8px;
+  }
+  .badge{
+    background:var(--card);border:3px solid var(--ink);border-radius:999px;
+    padding:7px 14px;font-weight:bold;font-size:14px;box-shadow:3px 3px 0 var(--ink);
+  }
+  .vampyr-btn{
+    cursor:pointer;background:var(--yellow);border:3px solid var(--ink);
+    border-radius:999px;padding:7px 14px;font-weight:bold;font-family:inherit;
+    font-size:14px;box-shadow:3px 3px 0 var(--ink);transition:transform .1s;
+  }
+  .vampyr-btn:active{transform:translate(3px,3px);box-shadow:none;}
+
+  /* ---------- Hero ---------- */
+  .hero{text-align:center;margin-top:14px;position:relative;}
+  .hero h1{
+    font-size:clamp(34px,8vw,76px);line-height:.95;margin:6px 0;
+    text-transform:uppercase;letter-spacing:-1px;
+    text-shadow:4px 4px 0 var(--red), 8px 8px 0 var(--yellow);
+  }
+  .age-blob{
+    display:inline-block;background:var(--red);color:#fff;
+    font-size:clamp(50px,16vw,140px);font-weight:900;line-height:1;
+    padding:10px 26px;border:5px solid var(--ink);border-radius:24px;
+    box-shadow:var(--shadow);transform:rotate(-4deg);margin:8px 0;
+  }
+  .photo-frame{
+    width:min(360px,90vw);margin:22px auto 6px;position:relative;
+    background:#fff;padding:12px 12px 0;border:4px solid var(--ink);
+    border-radius:6px;box-shadow:var(--shadow);
+    transform:rotate(-3deg);animation:bob 3.4s ease-in-out infinite;
+  }
+  @keyframes bob{50%{transform:rotate(2deg) translateY(-8px);}}
+  .photo-frame img{
+    width:100%;aspect-ratio:3/2;object-fit:cover;object-position:55% 30%;
+    display:block;border-radius:2px;
+  }
+  .photo-frame .caption{
+    font-family:"Comic Sans MS","Trebuchet MS",cursive;color:#1c1410;
+    text-align:center;font-weight:bold;font-size:15px;padding:8px 4px 12px;
+  }
+  .photo-fallback{
+    width:100%;aspect-ratio:3/2;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;font-size:60px;text-align:center;
+    color:#1c1410;font-weight:bold;background:var(--yellow);border-radius:2px;
+  }
+  .photo-fallback small{font-size:12px;max-width:200px;line-height:1.3;margin-top:6px;}
+  .tagline{font-size:clamp(16px,3.6vw,22px);max-width:560px;margin:10px auto;font-weight:bold;}
+  .subtag{opacity:.8;font-size:15px;max-width:560px;margin:0 auto;}
+
+  /* ---------- Live counter ---------- */
+  .live{
+    display:inline-block;margin:14px auto 0;background:var(--card);
+    border:3px solid var(--ink);border-radius:14px;padding:10px 16px;
+    box-shadow:3px 3px 0 var(--ink);font-weight:bold;font-size:15px;
+  }
+  .live b{color:var(--red);}
+
+  /* ---------- Vejle ticker ---------- */
+  .ticker{
+    margin:22px 0;background:var(--red);color:#fff;border:4px solid var(--ink);
+    border-radius:14px;padding:12px 16px;box-shadow:var(--shadow);
+    font-weight:bold;text-align:center;font-size:clamp(15px,3.4vw,19px);
+  }
+
+  /* ---------- Section cards ---------- */
+  .card{
+    background:var(--card);border:4px solid var(--ink);border-radius:20px;
+    padding:22px;margin:26px 0;box-shadow:var(--shadow);
+  }
+  .card h2{margin-top:0;font-size:clamp(22px,5vw,34px);text-transform:uppercase;}
+
+  /* ---------- Treasure meter ---------- */
+  .meter-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;}
+  .meter{
+    flex:1;min-width:200px;height:34px;background:rgba(0,0,0,.08);
+    border:3px solid var(--ink);border-radius:999px;overflow:hidden;position:relative;
+  }
+  html[data-vampyr="on"] .meter{background:rgba(255,255,255,.1);}
+  .meter-fill{
+    height:100%;width:0;background:linear-gradient(90deg,var(--pink),var(--yellow));
+    transition:width .4s cubic-bezier(.2,1.4,.4,1);
+  }
+  .meter-label{font-weight:bold;font-size:18px;white-space:nowrap;}
+  .hint{font-size:14px;opacity:.8;margin-top:10px;}
+  .found-list{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;}
+  .found-chip{
+    font-size:13px;background:var(--bg);border:2px dashed var(--ink);
+    border-radius:10px;padding:6px 10px;opacity:.4;font-weight:bold;
+  }
+  .found-chip.on{opacity:1;background:var(--green);color:#fff;border-style:solid;}
+
+  /* ---------- Hidden treasures ---------- */
+  .treasure{
+    position:absolute;cursor:pointer;font-size:30px;z-index:5;
+    filter:grayscale(.1);opacity:.55;user-select:none;
+    transition:transform .15s;line-height:1;
+  }
+  .treasure:hover{transform:scale(1.35) rotate(12deg);opacity:1;}
+  .treasure.gone{display:none;}
+
+  /* ---------- Story intro ---------- */
+  .story p{font-size:16px;line-height:1.6;}
+  .tasklist{list-style:none;padding:0;margin:18px 0;display:flex;flex-direction:column;gap:12px;}
+  .tasklist li{
+    display:flex;gap:14px;align-items:center;background:var(--bg);
+    border:3px solid var(--ink);border-radius:14px;padding:12px 16px;
+    font-size:16px;font-weight:bold;box-shadow:3px 3px 0 var(--ink);
+  }
+  .tasklist .num{font-size:26px;line-height:1;}
+  .tasklist small{display:block;font-weight:normal;opacity:.75;font-size:13px;}
+  .start-btn{
+    display:block;margin:6px auto 0;cursor:pointer;font-family:inherit;
+    font-weight:900;font-size:20px;color:#fff;background:var(--red);
+    border:4px solid var(--ink);border-radius:16px;padding:16px 30px;
+    box-shadow:var(--shadow);transition:transform .1s;
+  }
+  .start-btn:hover{transform:translateY(-2px) rotate(-1deg);}
+  .start-btn:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--ink);}
+
+  /* ---------- Warmup: click 39 times ---------- */
+  .clickwrap{
+    position:relative;height:340px;margin:10px 0;overflow:hidden;
+    border:3px dashed rgba(0,0,0,.15);border-radius:16px;
+  }
+  html[data-vampyr="on"] .clickwrap{border-color:rgba(255,255,255,.18);}
+  .big-btn{
+    cursor:pointer;font-family:inherit;font-weight:900;font-size:20px;
+    text-align:center;line-height:1.2;color:#fff;background:var(--pink);
+    border:4px solid var(--ink);border-radius:18px;padding:18px 26px;
+    box-shadow:var(--shadow);position:absolute;left:0;top:0;
+    transition:left .22s cubic-bezier(.2,1.6,.4,1),top .22s cubic-bezier(.2,1.6,.4,1),transform .18s,background .2s;
+  }
+  .big-btn:hover{background:var(--red);}
+  .big-btn:active{transform:translate(3px,3px) scale(.97);box-shadow:2px 2px 0 var(--ink);}
+  .big-btn span{font-size:15px;font-weight:bold;opacity:.95;}
+  .big-btn:disabled{background:var(--green);cursor:default;transform:none;}
+  .clickmeter{
+    height:24px;background:rgba(0,0,0,.08);border:3px solid var(--ink);
+    border-radius:999px;overflow:hidden;
+  }
+  html[data-vampyr="on"] .clickmeter{background:rgba(255,255,255,.1);}
+  .clickmeter > div{
+    height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--green));
+    transition:width .3s cubic-bezier(.2,1.4,.4,1);
+  }
+  .giveup-btn{
+    display:none;margin:18px auto 4px;cursor:pointer;font-family:inherit;
+    background:var(--blue);color:#fff;border:4px solid var(--ink);
+    border-radius:14px;padding:14px 24px;font-size:18px;font-weight:900;
+    box-shadow:var(--shadow);transition:transform .1s;
+  }
+  .giveup-btn:hover{transform:translateY(-2px) rotate(-1deg);}
+  .giveup-btn:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--ink);}
+  .giveup-btn.show{display:block;animation:pop .4s ease;}
+  .shake{animation:shake .45s;}
+  @keyframes shake{0%,100%{transform:translateX(0);}20%{transform:translateX(-7px);}
+    40%{transform:translateX(7px);}60%{transform:translateX(-5px);}80%{transform:translateX(5px);}}
+
+  /* ---------- Final trial ---------- */
+  #trial{display:none;}
+  #trial.unlocked{display:block;animation:pop .5s ease;}
+  @keyframes pop{0%{transform:scale(.7);opacity:0;}100%{transform:scale(1);opacity:1;}}
+  .pw-input{
+    width:100%;font-family:inherit;font-size:20px;padding:14px;
+    border:4px solid var(--ink);border-radius:14px;background:var(--bg);
+    color:var(--ink);box-shadow:inset 3px 3px 0 rgba(0,0,0,.08);
+  }
+  .pw-input:focus{outline:none;border-color:var(--red);}
+  .rules{margin-top:18px;display:flex;flex-direction:column;gap:10px;}
+  .rule{
+    display:flex;gap:10px;align-items:flex-start;padding:12px 14px;
+    border:3px solid var(--ink);border-radius:12px;font-weight:bold;font-size:15px;
+    background:#ffe1e1;animation:slide .3s ease;
+  }
+  html[data-vampyr="on"] .rule{background:#3a1f2a;}
+  .rule.ok{background:#d6f7e4;}
+  html[data-vampyr="on"] .rule.ok{background:#173a2a;}
+  .rule .mark{font-size:20px;line-height:1;}
+  @keyframes slide{from{transform:translateX(-20px);opacity:0;}}
+  .rule-count{font-size:14px;opacity:.8;margin-top:8px;}
+
+  /* ---------- Gift reveal ---------- */
+  #gift{display:none;text-align:center;}
+  #gift.show{display:block;animation:pop .6s ease;}
+  #gift .giftcard{
+    background:linear-gradient(135deg,var(--pink),var(--yellow));
+    border:5px solid var(--ink);border-radius:24px;padding:30px;
+    box-shadow:var(--shadow);color:var(--ink);
+  }
+  #gift h2{font-size:clamp(26px,6vw,44px);margin:0 0 8px;}
+  #gift .big{font-size:clamp(30px,7vw,56px);font-weight:900;margin:14px 0;line-height:1;}
+
+  /* ---------- Toast ---------- */
+  #toast{
+    position:fixed;left:50%;bottom:30px;transform:translateX(-50%) translateY(140%);
+    background:var(--ink);color:var(--bg);padding:14px 22px;border-radius:14px;
+    font-weight:bold;font-size:16px;z-index:50;box-shadow:0 8px 20px rgba(0,0,0,.3);
+    transition:transform .3s cubic-bezier(.2,1.5,.4,1);max-width:90vw;text-align:center;
+  }
+  #toast.show{transform:translateX(-50%) translateY(0);}
+
+  /* ---------- Cookie banner ---------- */
+  #cookie{
+    position:fixed;left:12px;right:12px;bottom:12px;z-index:60;
+    background:var(--card);border:4px solid var(--ink);border-radius:16px;
+    padding:14px 16px;box-shadow:var(--shadow);display:flex;gap:12px;
+    align-items:center;flex-wrap:wrap;justify-content:space-between;
+  }
+  #cookie p{margin:0;font-weight:bold;font-size:14px;flex:1;min-width:200px;}
+  #cookie button{
+    cursor:pointer;font-family:inherit;font-weight:bold;border:3px solid var(--ink);
+    border-radius:10px;padding:8px 14px;font-size:14px;box-shadow:2px 2px 0 var(--ink);
+  }
+  #cookie .acc{background:var(--green);color:#fff;}
+  #cookie .acc2{background:var(--yellow);}
+
+  canvas#confetti{position:fixed;inset:0;pointer-events:none;z-index:40;}
+  .footer{text-align:center;font-size:13px;opacity:.6;margin-top:40px;}
+  a{color:var(--red);}
+</style>
+</head>
+<body>
+<canvas id="confetti"></canvas>
+
+<div class="wrap">
+
+  <!-- Hidden treasures scattered around (positions tuned to be findable-but-hidden) -->
+  <span class="treasure" data-key="bordfodbold" title="?" style="top:860px;right:8px;">🏓</span>
+  <span class="treasure" data-key="sol" title="?" style="top:1180px;left:4px;">☀️</span>
+  <span class="treasure" data-key="hund" title="?" style="top:1520px;right:16px;">🐕</span>
+  <span class="treasure" data-key="vejle" title="?" style="top:1880px;left:8px;">🟥</span>
+  <span class="treasure" data-key="traening" title="?" style="top:2200px;right:6px;">🏋️</span>
+
+  <div class="topbar">
+    <span class="badge">📅 I dag · officielt for gammel</span>
+    <button class="vampyr-btn" id="vampyrBtn">🧛 Sluk solen</button>
+  </div>
+
+  <header class="hero">
+    <h1>Tillykke<br>Martin Skallerup</h1>
+    <div class="age-blob">39</div>
+    <div class="photo-frame">
+      <img src="martin.jpg" alt="Martin" id="martinImg"
+        onerror="this.style.display='none';document.getElementById('fallback').style.display='flex';" />
+      <div class="photo-fallback" id="fallback" style="display:none;">
+        🏆🧐
+        <small>(Læg <b>martin.jpg</b> i mappen, så dukker fjæset op her)</small>
+      </div>
+      <div class="caption">📸 Martin, lige efter endnu en sejr. Bemærk pokalen. Han har flere.</div>
+    </div>
+    <p class="tagline">39 år gammel og stadig irriterende god til alt. 🏓</p>
+    <p class="subtag">En mand. En myte. En bordfodboldspiller der nægter at lade andre vinde, selv til sin egen fest.</p>
+    <div class="live" id="liveCounter">Beregner præcis hvor gammel du er…</div>
+  </header>
+
+  <div class="ticker" id="vejleTicker">🟥 VEJLE BOLDKLUB-STATUS: Indlæser… (spoiler: de rykker)</div>
+
+  <!-- Achievements -->
+  <section class="card">
+    <h2>🏆 39 års bedrifter</h2>
+    <ul style="font-size:16px;line-height:1.7;padding-left:22px;">
+      <li>🏓 <b>Uafbrudt bordfodbold-mester</b> i kategorien "vil ikke lade Casper vinde én eneste gang".</li>
+      <li>☀️ <b>Officiel sol-fornægter.</b> Vitamin D fås nu på recept.</li>
+      <li>🐕 <b>Verdens blødeste hjerte</b> — men kun overfor hunde.</li>
+      <li>🟥 <b>Loyal Vejle-fan</b> gennem op, ned, op, ned, op, ned…</li>
+      <li>💪 <b>Træner hårdt</b>. Resultaterne er på vej (afsendt med GLS).</li>
+    </ul>
+  </section>
+
+  <!-- Story intro -->
+  <section class="card story" id="story">
+    <h2>📜 Profetien</h2>
+    <p>Der var engang en mand ved navn <b>Martin Skallerup</b>. Irriterende god til alt, dybt mistroisk over for solen, og loyal mod et fodboldhold, der aldrig helt kunne beslutte sig for hvilken række det ville spille i.</p>
+    <p>På sin <b>39-års fødselsdag</b> stod han over for sin mest skæbnesvangre udfordring nogensinde: <i>at modtage en gave.</i></p>
+    <p>Men gaver gives ikke gratis. For at låse din op skal du bestå <b>3 absurd nemme opgaver</b>. Hvor svært kan det være?</p>
+    <ul class="tasklist">
+      <li><span class="num">1️⃣</span><span>Tryk på en knap 39 gange.<small>Helt ufarligt. Knappen er din ven. (Det er den ikke.)</small></span></li>
+      <li><span class="num">2️⃣</span><span>Find 5 skjulte klenodier.<small>De ligger lige der. Du kan næsten ikke undgå dem. (Det kan du godt.)</small></span></li>
+      <li><span class="num">3️⃣</span><span>Lav et helt almindeligt kodeord.<small>Bare noget simpelt. Intet at bekymre sig om. (Bekymr dig.)</small></span></li>
+    </ul>
+    <p style="text-align:center;font-weight:bold;">Held og lykke, Martin. Du får brug for det. 🍀</p>
+    <button class="start-btn" id="startBtn">⚔️ BEGYND REJSEN — TRYK HER</button>
+  </section>
+
+  <!-- Warmup: click 39 times -->
+  <section class="card" id="warmup">
+    <h2>🎈 Opvarmning</h2>
+    <p style="font-size:16px;">Før du får lov at lede efter klenodier, skal du bevise din hengivenhed. Tryk på knappen <b>39 gange</b> — én gang for hvert år. Ingen genveje. Vi tæller. Knappen er en smule nervøs, så den hopper måske lidt.</p>
+    <div class="clickwrap">
+      <button class="big-btn" id="clickBtn">TRYK PÅ MIG 🎈<br><span id="clickCount">0 / 39</span></button>
+    </div>
+    <div class="clickmeter"><div id="clickFill"></div></div>
+    <p class="hint" id="clickMsg">0 tryk. Martin venter. Utålmodigt.</p>
+    <button class="giveup-btn" id="giveupBtn">🆘 JEG GIVER OP — TRYK HER FOR AT SLIPPE 🆘</button>
+  </section>
+
+  <!-- Treasure hunt -->
+  <section class="card" id="huntCard">
+    <h2>🕵️ Den Store Skattejagt</h2>
+    <p style="font-size:16px;">Et eller andet sted på denne side gemmer der sig <b>5 hellige Martin-klenodier</b>. Find dem alle, så låser du noget op. Nej, vi siger ikke hvad. Begynd at klikke som en sindssyg.</p>
+    <div class="meter-row">
+      <span class="meter-label" id="meterLabel">0 / 5</span>
+      <div class="meter"><div class="meter-fill" id="meterFill"></div></div>
+    </div>
+    <div class="found-list" id="foundList">
+      <span class="found-chip" data-key="bordfodbold">🏓 Bordfodbold</span>
+      <span class="found-chip" data-key="sol">☀️ Solen</span>
+      <span class="found-chip" data-key="hund">🐕 Hunden</span>
+      <span class="found-chip" data-key="vejle">🟥 Vejle</span>
+      <span class="found-chip" data-key="traening">🏋️ Træningen</span>
+    </div>
+    <p class="hint">💡 Tip: ting i kanterne af siden er mistænkelige. Hold musen i bevægelse.</p>
+  </section>
+
+  <!-- Final trial: password game -->
+  <section class="card" id="trial">
+    <h2>🔐 Den Sidste Prøvelse</h2>
+    <p style="font-size:16px;">Du fandt alle 5 klenodier. Imponerende. Men gaven gives ikke væk gratis. Lav en <b>kode</b> der opfylder ALLE reglerne. Reglerne… udvikler sig. Held og lykke. Du får brug for det.</p>
+    <input class="pw-input" id="pw" type="text" placeholder="Skriv din kode her, mester…" autocomplete="off" spellcheck="false" />
+    <div class="rule-count" id="ruleCount"></div>
+    <div class="rules" id="rules"></div>
+  </section>
+
+  <!-- Gift reveal -->
+  <section id="gift">
+    <div class="giftcard">
+      <h2>🎁 GAVEN ER LÅST OP 🎁</h2>
+      <div class="big">EN MIDDAG —<br>JEG GIVER 🍽️</div>
+      <p style="font-size:18px;font-weight:bold;">
+        Tillykke med de 39, Martin. Du har bevist, at du er irriterende god til både skattejagt OG umulige kodeord.<br><br>
+        Din belønning: en middag, hvor <b>jeg</b> betaler, og <b>du</b> for én gangs skyld ikke behøver at vinde noget.<br><br>
+        (Der er dog stadig bordfodbold bagefter. Og du taber forhåbentlig. Det gør du ikke.)
+      </p>
+      <p style="font-size:15px;opacity:.85;">— Med kærlig hilsen, Casper 🥂</p>
+    </div>
+  </section>
+
+  <p class="footer">Lavet med kærlighed, kaffe og en let irritation over din bordfodbold-statistik. 🏓</p>
+</div>
+
+<!-- Toast -->
+<div id="toast"></div>
+
+<!-- Cookie banner gag -->
+<div id="cookie">
+  <p>🍪 Vi bruger kun bordfodbold-cookies og en enkelt hundekiks. Helt nødvendige. Ærligt.</p>
+  <div>
+    <button class="acc" onclick="closeCookie('Tak. Cookien var i øvrigt fra Martins sidste sejr.')">Accepter</button>
+    <button class="acc2" onclick="closeCookie('Det kan man ikke. Cookien er allerede spist af hunden. 🐕')">Afvis</button>
+  </div>
+</div>
+
+<script>
+/* ===================== Helpers ===================== */
+const $ = s => document.querySelector(s);
+const toastEl = $('#toast');
+let toastTimer;
+function toast(msg){
+  toastEl.textContent = msg;
+  toastEl.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>toastEl.classList.remove('show'), 2600);
+}
+function closeCookie(msg){ $('#cookie').style.display='none'; toast(msg); }
+
+/* ===================== Vampyr mode ===================== */
+const vBtn = $('#vampyrBtn');
+vBtn.addEventListener('click', ()=>{
+  const on = document.documentElement.getAttribute('data-vampyr')==='on';
+  document.documentElement.setAttribute('data-vampyr', on?'off':'on');
+  vBtn.textContent = on ? '🧛 Sluk solen' : '☀️ Tænd solen (hvis du tør)';
+  toast(on ? 'Solen er tilbage. Martin hvæser.' : 'Endelig mørke. Martin trives. 🦇');
+});
+
+/* ===================== Live age counter ===================== */
+/* Fødselsdag i dag = 39 år. Vi regner sjov "sekunder i live" ud fra 39 år. */
+const liveEl = $('#liveCounter');
+const SECONDS_IN_39_YEARS = 39 * 365.25 * 24 * 60 * 60;
+let baseSeconds = Math.floor(SECONDS_IN_39_YEARS);
+let tick = 0;
+setInterval(()=>{
+  tick++;
+  const total = baseSeconds + tick;
+  liveEl.innerHTML = 'Martin har været i live i ca. <b>'+total.toLocaleString('da-DK')+'</b> sekunder. Og brokket sig i de fleste af dem.';
+}, 1000);
+
+/* ===================== Vejle ticker ===================== */
+const vejleEl = $('#vejleTicker');
+const vejleMsgs = [
+  '🟥 VEJLE-STATUS: De rykker OP! ⬆️ Alle jubler.',
+  '🟥 VEJLE-STATUS: De rykker NED igen. ⬇️ Martin sukker dybt.',
+  '🟥 VEJLE-STATUS: Stabilt ustabile siden altid.',
+  '🟥 VEJLE-STATUS: Op. Ned. Op. Ned. (det er en livsstil)',
+  '🟥 VEJLE-STATUS: Martin troede på dem i år. Igen.',
+  '🟥 VEJLE-STATUS: Officielt et jojo-hold. Med stolthed.'
+];
+let vi = 0;
+setInterval(()=>{ vi=(vi+1)%vejleMsgs.length; vejleEl.textContent = vejleMsgs[vi]; }, 2800);
+
+/* ===================== Story intro ===================== */
+const startBtn = $('#startBtn');
+startBtn.addEventListener('click', ()=>{
+  $('#warmup').style.display = '';
+  startBtn.disabled = true;
+  startBtn.textContent = '🚀 Rejsen er begyndt! Held og lykke...';
+  const r = startBtn.getBoundingClientRect();
+  burst(r.left + r.width/2, r.top, 24);
+  setTimeout(()=>{ centerButton(); $('#warmup').scrollIntoView({behavior:'smooth',block:'start'}); }, 350);
+});
+
+/* ===================== Warmup: click 39 times ===================== */
+const clickBtn = $('#clickBtn');
+const clickCount = $('#clickCount');
+const clickFill = $('#clickFill');
+const clickMsg = $('#clickMsg');
+let clicks = 0;
+let warmupDone = false;
+let steals = 0;                 // hvor mange point knappen har stjålet (loft, så det forbliver muligt)
+let rngSeed = 1337;             // Math.random er blokeret — egen pseudo-random
+function rand(){ rngSeed = (rngSeed*9301 + 49297) % 233280; return rngSeed/233280; }
+
+const clickMsgs = {
+  1:'1 tryk. Godt begyndt. Kun 38 igen. Sukk.',
+  5:'5! Fingrene er varme... men nu vågner knappen. Pas på. 😈',
+  10:'10 tryk. Du er nu officielt i gang.',
+  13:'13 — knappen er teenager nu. Den vil ikke høre efter.',
+  18:'18! Knappen må købe sin egen øl. 🍺',
+  20:'20! Knappen er ved at blive træt. Den driller lidt mindre herfra. 😅',
+  21:'21 tryk. Halvvejs-ish. Det går faktisk lettere nu.',
+  25:'25. Martin ville have vundet det her for længst.',
+  30:'30! Bicepsen vokser for hvert tryk. (Det gør den ikke.)',
+  35:'35… så tæt på. Giv ikke op nu, mester.',
+  38:'38!!! ÉT TRYK TILBAGE. Åndedræt. Fokus. Pas på den.'
+};
+const skipTaunts = [
+  'Næh. Det tryk tæller IKKE. Prøv igen. 😏',
+  'For langsomt! Knappen nåede at kigge væk.',
+  'Ups — jeg blinkede. Tæller ikke.',
+  'Det var et øve-tryk. Øve-tryk tæller aldrig.',
+  'Knappen nægter at samarbejde lige nu.',
+  'Tjac! Forbi. Du ramte min skygge.'
+];
+const stealTaunts = [
+  'HOV! Jeg tog ét point tilbage. 😈',
+  'Ojoj, tællingen skred. Minus én. Beklager. (Gør jeg ikke.)',
+  'Martin ville have klaret det fejlfrit. -1 til dig.',
+  'Kvalitetskontrol fjernede lige et tryk. Reglerne.'
+];
+function pick(arr){ return arr[Math.floor(rand()*arr.length) % arr.length]; }
+
+function moveButton(){
+  const wrap = clickBtn.parentElement;
+  const wb = wrap.getBoundingClientRect();
+  const bb = clickBtn.getBoundingClientRect();
+  const maxX = Math.max(0, wb.width - bb.width);
+  const maxY = Math.max(0, wb.height - bb.height);
+  clickBtn.style.left = (rand()*maxX) + 'px';
+  clickBtn.style.top  = (rand()*maxY) + 'px';
+  clickBtn.style.transform = 'rotate('+((rand()-0.5)*26)+'deg)';
+}
+function centerButton(){
+  const wrap = clickBtn.parentElement;
+  const wb = wrap.getBoundingClientRect();
+  const bb = clickBtn.getBoundingClientRect();
+  clickBtn.style.left = ((wb.width-bb.width)/2) + 'px';
+  clickBtn.style.top  = ((wb.height-bb.height)/2) + 'px';
+}
+
+// Knappen flygter fra musen (desktop). På mobil teleporterer den bare ved tryk.
+let fleeCooldown = false;
+clickBtn.addEventListener('mouseenter', ()=>{
+  if(warmupDone || clicks>=39 || fleeCooldown) return;
+  // 1-5: står stille · 6-20: stikker tit af · 21+: knappen er træt og flygter mindre
+  const fleeChance = clicks<=20 ? 0.7 : 0.35;
+  if(clicks>=5 && rand()<fleeChance){
+    moveButton();
+    fleeCooldown = true;
+    setTimeout(()=>fleeCooldown=false, 180);
+  }
+});
+
+// Falsk nødudgang — dukker op efter et stykke tid, men "virker" aldrig
+const giveupBtn = $('#giveupBtn');
+let attempts = 0;
+let giveIdx = 0;
+const giveUpMsgs = [
+  'Virker desværre ikke... knappen "Jeg giver op" er nemlig også gået i stykker. 🙃',
+  'Beklager — opgivelse er midlertidigt udsolgt. Prøv igen senere (eller aldrig).',
+  'Denne knap er installeret af Martin. Selvfølgelig virker den ikke.',
+  'Fejl 39: Det er forbudt at give op på sin egen fødselsdag.',
+  'Din opgivelse er blevet videresendt til papirkurven. Held og lykke videre. 💪',
+  'Niks. De 39 tryk skal optjenes ærligt. Tilbage til arbejdet, mester.'
+];
+giveupBtn.addEventListener('click', ()=>{
+  const msg = giveUpMsgs[giveIdx % giveUpMsgs.length];
+  giveIdx++;
+  toast(msg);
+  clickMsg.textContent = msg;
+  giveupBtn.classList.remove('shake'); void giveupBtn.offsetWidth; giveupBtn.classList.add('shake');
+});
+
+clickBtn.addEventListener('click', ()=>{
+  if(clicks >= 39 || warmupDone) return;
+  attempts++;
+  if(attempts >= 12) giveupBtn.classList.add('show');
+  const r = clickBtn.getBoundingClientRect();
+  burst(r.left + r.width/2, r.top + r.height/2, 12);
+  const roll = rand();
+  const skipChance = clicks<=20 ? 0.30 : 0.12;   // efter klik 20 springer den meget sjældnere tryk over
+
+  // 1) Nogle klik tæller bare ikke
+  if(clicks>=5 && clicks<=37 && roll < skipChance){
+    clickMsg.textContent = pick(skipTaunts);
+    moveButton();
+    return;
+  }
+  // 2) Sjældent stjæler den et point — kun mens den er "frisk" (klik 12-20), max 4 gange
+  if(clicks>=12 && clicks<=20 && roll > 0.88 && steals < 4){
+    steals++;
+    clicks = Math.max(1, clicks-1);
+    clickCount.textContent = clicks + ' / 39';
+    clickFill.style.width = (clicks/39*100) + '%';
+    clickMsg.textContent = pick(stealTaunts);
+    moveButton();
+    return;
+  }
+  // 3) Almindeligt, gyldigt tryk
+  clicks++;
+  clickCount.textContent = clicks + ' / 39';
+  clickFill.style.width = (clicks/39*100) + '%';
+  if(clickMsgs[clicks]) clickMsg.textContent = clickMsgs[clicks];
+  if(clicks >= 5 && clicks < 39) moveButton();   // står stille de første 5 tryk
+  if(clicks >= 39) finishWarmup();
+});
+
+function finishWarmup(){
+  if(warmupDone) return;
+  warmupDone = true;
+  clickBtn.disabled = true;
+  clickBtn.style.transform = '';
+  centerButton();
+  clickBtn.innerHTML = '✅ 39 TRYK! DU GJORDE DET!';
+  clickMsg.textContent = '39 tryk fuldført — på trods af knappens forsøg på sabotage. Skattejagten er låst op! 🕵️';
+  toast('🎉 39 tryk! Skattejagten er låst op!');
+  bigBlast();
+  // afslør skattejagt + klenodier
+  $('#huntCard').style.display = '';
+  document.querySelectorAll('.treasure').forEach(t=>{ if(!found.has(t.dataset.key)) t.style.display=''; });
+  setTimeout(()=>$('#huntCard').scrollIntoView({behavior:'smooth',block:'start'}), 400);
+}
+
+/* ===================== Treasure hunt ===================== */
+const KEYS = ['bordfodbold','sol','hund','vejle','traening'];
+const found = new Set();
+const treasureMsgs = {
+  bordfodbold:'🏓 Bordfodbold fundet! Martin har allerede scoret mens du læste det her.',
+  sol:'☀️ Du fandt solen! Skynd dig at klikke før Martin smelter.',
+  hund:'🐕 En hund! Martins puls faldt øjeblikkeligt til ro.',
+  vejle:'🟥 Vejle-logoet! Det rykkede op da du klikkede. Og ned igen nu.',
+  traening:'🏋️ Træningen fundet! Resultaterne er stadig under levering.'
+};
+function updateMeter(){
+  const n = found.size;
+  $('#meterFill').style.width = (n/5*100)+'%';
+  $('#meterLabel').textContent = n+' / 5';
+  document.querySelectorAll('.found-chip').forEach(c=>{
+    if(found.has(c.dataset.key)) c.classList.add('on');
+  });
+  if(n===5) unlockTrial();
+}
+document.querySelectorAll('.treasure').forEach(t=>{
+  t.addEventListener('click', ()=>{
+    const k = t.dataset.key;
+    if(found.has(k)) return;
+    found.add(k);
+    t.classList.add('gone');
+    toast(treasureMsgs[k]);
+    burst(t.getBoundingClientRect().left, t.getBoundingClientRect().top, 26);
+    updateMeter();
+  });
+});
+let trialUnlocked = false;
+function unlockTrial(){
+  if(trialUnlocked) return;
+  trialUnlocked = true;
+  const trial = $('#trial');
+  trial.classList.add('unlocked');
+  toast('🎉 Alle 5 fundet! Den Sidste Prøvelse er låst op…');
+  bigBlast();
+  setTimeout(()=>trial.scrollIntoView({behavior:'smooth',block:'start'}), 400);
+  renderRules();
+}
+
+/* ===================== Password game ===================== */
+const emojiRe = /\p{Extended_Pictographic}/gu;
+function countEmoji(s){ const m=s.match(emojiRe); return m?m.length:0; }
+function digitSum(s){ return (s.match(/\d/g)||[]).reduce((a,d)=>a+(+d),0); }
+
+const RULES = [
+  { t:'Koden skal være mindst 8 tegn lang. Lad os starte blødt.',
+    f:s=>s.length>=8 },
+  { t:'Koden skal indeholde mindst ét tal. Bare ét. Du kan godt.',
+    f:s=>/\d/.test(s) },
+  { t:'Cifrene i koden skal lægge sammen til præcis 39 (ja, hans alder). 😈',
+    f:s=>digitSum(s)===39 },
+  { t:'Koden skal indeholde ordet VEJLE med STORE bogstaver. For loyaliteten.',
+    f:s=>s.includes('VEJLE') },
+  { t:'Koden skal indeholde en hund 🐕. Martin insisterer.',
+    f:s=>/🐕|🐶|🦮|🐩/u.test(s) },
+  { t:'Koden skal indeholde ordet BORDFODBOLD. Så han kan prale.',
+    f:s=>s.includes('BORDFODBOLD') },
+  { t:'Koden må IKKE indeholde ordet SOL. Vi tolererer ikke den slags her. ☀️🚫',
+    f:s=>!s.includes('SOL') },
+  { t:'Koden skal indeholde en biceps 💪. (Selvom man ikke kan se den endnu.)',
+    f:s=>s.includes('💪') },
+  { t:'Koden skal indeholde et pokal-emoji 🏆. Han har jo vundet alt alligevel.',
+    f:s=>s.includes('🏆') },
+  { t:'Antallet af emojis i koden skal være LIGE. Et ulige antal emojis gør Martin dybt urolig.',
+    f:s=>countEmoji(s)>0 && countEmoji(s)%2===0 },
+  { t:'Koden skal indeholde en øl 🍺 til middagen. Skål på forhånd.',
+    f:s=>s.includes('🍺') },
+  { t:'Koden må IKKE indeholde bogstavet "z". Hvorfor? Det ved vi ikke. Sådan er reglerne.',
+    f:s=>!/z/i.test(s) },
+  { t:'Det samlede antal tegn skal kunne gå op i 3. Bare fordi vi kan.',
+    f:s=>s.length>0 && s.length%3===0 },
+  { t:'SIDSTE regel (æresord): koden skal indeholde ordet TILLYKKE. Du fortjener det.',
+    f:s=>s.includes('TILLYKKE') }
+];
+
+let visible = 1;
+const pw = $('#pw');
+const rulesEl = $('#rules');
+const ruleCountEl = $('#ruleCount');
+let won = false;
+
+function renderRules(){
+  const val = pw.value;
+  // reveal rules in cascade: keep revealing as long as ALL visible rules pass.
+  // (so en auto-opfyldt regel som "ingen SOL" straks aktiverer den næste)
+  while(visible < RULES.length){
+    let allVisibleOk = true;
+    for(let i=0;i<visible;i++){ if(!RULES[i].f(val)){ allVisibleOk=false; break; } }
+    if(allVisibleOk) visible++; else break;
+  }
+
+  rulesEl.innerHTML = '';
+  let okCount = 0;
+  for(let i=0;i<visible;i++){
+    const ok = RULES[i].f(val);
+    if(ok) okCount++;
+    const div = document.createElement('div');
+    div.className = 'rule'+(ok?' ok':'');
+    div.innerHTML = '<span class="mark">'+(ok?'✅':'❌')+'</span><span>Regel '+(i+1)+': '+RULES[i].t+'</span>';
+    rulesEl.appendChild(div);
+  }
+  ruleCountEl.textContent = okCount+' af '+visible+' regler opfyldt'+(visible<RULES.length?' (der kommer flere, øhøh)':' — det er ALLE reglerne nu');
+
+  if(!won && visible===RULES.length && okCount===RULES.length){
+    won = true;
+    winGift();
+  }
+}
+pw.addEventListener('input', renderRules);
+
+function winGift(){
+  toast('🎉 DU KNÆKKEDE KODEN! Gaven afsløres…');
+  bigBlast();
+  const gift = $('#gift');
+  gift.classList.add('show');
+  setTimeout(()=>gift.scrollIntoView({behavior:'smooth',block:'center'}), 300);
+  setTimeout(bigBlast, 700);
+  setTimeout(bigBlast, 1400);
+}
+
+/* ===================== Confetti engine ===================== */
+const cv = $('#confetti');
+const ctx = cv.getContext('2d');
+let parts = [];
+function resize(){ cv.width=innerWidth; cv.height=innerHeight; }
+resize(); addEventListener('resize', resize);
+const COLORS = ['#e2231a','#ffd23f','#ff5da2','#2d7dd2','#2bb673','#ffffff'];
+function burst(x,y,n){
+  for(let i=0;i<n;i++){
+    parts.push({
+      x,y,
+      vx:(Math.cos(i)*1.0)+(i%5-2)*1.6,
+      vy:-(2+ (i%6)*1.1),
+      g:0.12, life:80+ (i%30),
+      size:6+(i%6), color:COLORS[i%COLORS.length],
+      rot:(i*0.5), vr:(i%2?0.2:-0.2)
+    });
+  }
+}
+function bigBlast(){
+  for(let k=0;k<3;k++){
+    burst(innerWidth*(0.2+0.3*k), innerHeight*0.35, 50);
+  }
+}
+function loop(){
+  ctx.clearRect(0,0,cv.width,cv.height);
+  parts.forEach(p=>{
+    p.vy+=p.g; p.x+=p.vx; p.y+=p.vy; p.life--; p.rot+=p.vr;
+    ctx.save();
+    ctx.translate(p.x,p.y); ctx.rotate(p.rot);
+    ctx.fillStyle=p.color;
+    ctx.fillRect(-p.size/2,-p.size/2,p.size,p.size*0.6);
+    ctx.restore();
+  });
+  parts = parts.filter(p=>p.life>0 && p.y<cv.height+40);
+  requestAnimationFrame(loop);
+}
+loop();
+
+/* Konami-ish easter egg: tryk "M" 5 gange hurtigt for ekstra fest */
+let mCount=0, mTimer;
+addEventListener('keydown', e=>{
+  if(e.key.toLowerCase()==='m'){
+    mCount++;
+    clearTimeout(mTimer);
+    mTimer=setTimeout(()=>mCount=0,1200);
+    if(mCount>=5){ mCount=0; toast('🤫 Hemmelig Martin-fest aktiveret!'); bigBlast(); }
+  }
+});
+
+/* init */
+$('#warmup').style.display = 'none';                   // gated bag "Begynd rejsen"
+$('#huntCard').style.display = 'none';                 // gated bag opvarmningen
+document.querySelectorAll('.treasure').forEach(t=>t.style.display='none');
+addEventListener('resize', ()=>{ if(!warmupDone) centerButton(); });
+updateMeter();
+</script>
+</body>
+</html>
